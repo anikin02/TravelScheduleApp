@@ -11,20 +11,31 @@ import OpenAPIURLSession
 struct ContentView: View {
   @State var selectedTab: Int = 0
   
+  init() {
+    let appearance = UITabBarAppearance()
+     appearance.configureWithDefaultBackground()
+     appearance.stackedLayoutAppearance.normal.iconColor = UIColor(Color.grayYP)
+     appearance.stackedLayoutAppearance.selected.iconColor = UIColor(Color.blackYP)
+     UITabBar.appearance().standardAppearance = appearance
+     UITabBar.appearance().scrollEdgeAppearance = appearance
+  }
+  
   var body: some View {
+    //SplashView()
     TabView(selection: $selectedTab) {
       MainView()
         .tabItem {
           Image(.mainTab)
+            .renderingMode(.template)
         }
         .tag(0)
       
       SettingView()
         .tabItem {
           Image(.settingTab)
+            .renderingMode(.template)
         }
         .tag(1)
-      
     }
   }
   

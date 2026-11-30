@@ -13,10 +13,14 @@ struct CitySelectedButton: View {
   let action: () -> Void
 
   var body: some View {
-    Button(action: action) {
+    Button {
+      action()
+    } label: {
       Text(text.isEmpty ? placeholder : text)
+        .lineLimit(1)
         .font(.system(size: 17))
         .foregroundStyle(text.isEmpty ? Color.grayYP : Color.fullBlackYP)
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
     .padding(.horizontal, 16)
     .padding(.vertical, 14)

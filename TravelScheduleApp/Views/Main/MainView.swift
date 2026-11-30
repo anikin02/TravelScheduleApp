@@ -16,16 +16,19 @@ struct MainView: View {
       HStack {
         VStack(alignment: .leading) {
           CitySelectedButton(text: viewModel.fromText, placeholder: "Откуда") {
-            // TODO: - линк на страницу с поиском города
+            viewModel.openSearch(.from)
           }
-          CitySelectedButton(text: viewModel.fromText, placeholder: "Куда") {
-            // TODO: - линк на страницу с поиском города
+          CitySelectedButton(text: viewModel.toText, placeholder: "Куда") {
+            viewModel.openSearch(.to)
           }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(.fullWhiteYP)
         .clipShape(RoundedRectangle(cornerRadius: 16))
         .padding(16)
+        .fullScreenCover(item: $viewModel.searchOption) { option in
+              SearchCityListView(delegate: viewModel, option: option)
+            }
         
         Button {
           viewModel.swap()
@@ -60,5 +63,6 @@ struct MainView: View {
       
       Spacer()
     }
+    .background(.whiteYP)
   }
 }

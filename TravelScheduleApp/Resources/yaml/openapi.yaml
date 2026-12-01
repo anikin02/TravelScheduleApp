@@ -527,6 +527,49 @@ components:
         duration:
           type: integer
           description: Длительность рейса в секундах
+        has_transfers:
+          type: boolean
+        transport_types:
+          type: array
+          items:
+            type: string
+        departure_from:
+          $ref: '#/components/schemas/Station'
+        arrival_to:
+          $ref: '#/components/schemas/Station'
+        transfers:
+          type: array
+          items:
+            $ref: '#/components/schemas/Station'
+        details:
+          type: array
+          items:
+            $ref: '#/components/schemas/SegmentDetail'
+    SegmentDetail:
+      type: object
+      properties:
+        is_transfer:
+          type: boolean
+        transfer_point:
+          $ref: '#/components/schemas/Station'
+        transfer_from:
+          $ref: '#/components/schemas/Station'
+        transfer_to:
+          $ref: '#/components/schemas/Station'
+        from:
+          $ref: '#/components/schemas/Station'
+        to:
+          $ref: '#/components/schemas/Station'
+        departure:
+          type: string
+          format: date-time
+        arrival:
+          type: string
+          format: date-time
+        duration:
+          type: integer
+        thread:
+          $ref: '#/components/schemas/Thread'
     Pagination:
       type: object
       properties:

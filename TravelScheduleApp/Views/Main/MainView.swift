@@ -6,7 +6,6 @@
 //
 
 import SwiftUI
-import Combine
 
 struct MainView: View {
   @StateObject private var viewModel: MainViewModel = .init()
@@ -24,11 +23,11 @@ struct MainView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(.fullWhiteYP)
-        .clipShape(RoundedRectangle(cornerRadius: 16))
+        .clipShape(RoundedRectangle(cornerRadius: 20))
         .padding(16)
         .fullScreenCover(item: $viewModel.searchOption) { option in
-              SearchCityListView(delegate: viewModel, option: option)
-            }
+          SearchCityListView(delegate: viewModel, option: option)
+        }
         
         Button {
           viewModel.swap()
@@ -43,13 +42,13 @@ struct MainView: View {
         .padding(.horizontal, 16)
       }
       .background(.blueYP)
-      .clipShape(RoundedRectangle(cornerRadius: 16))
+      .clipShape(RoundedRectangle(cornerRadius: 24))
       .padding(.horizontal, 16)
       .padding(.top, 20)
       
       if viewModel.showButtonSearch() {
         Button {
-          // TODO: - линк на экран с результатом поиска
+          viewModel.didTappedButtonSearch()
         } label: {
           Text("Найти")
             .font(.system(size: 17, weight: .bold))
@@ -58,6 +57,21 @@ struct MainView: View {
             .padding(.horizontal, 47.5)
             .background(.blueYP)
             .clipShape(RoundedRectangle(cornerRadius: 16))
+        }
+        .fullScreenCover(isPresented: $viewModel.isSearchRoutes, onDismiss: {
+          viewModel.closeSearchRoutesView()
+        }) {
+          if let from = viewModel.stationFromSelected,
+             let to = viewModel.stationToSelected {
+            SearchRouteListView(
+              viewModel: SearchRouteListViewModel(
+                from: from,
+                to: to,
+                scheduleService: MockScheduleBetweenStationsService(),
+                carrierService: MockCarrierInfoService()
+              )
+            )
+          }
         }
       }
       

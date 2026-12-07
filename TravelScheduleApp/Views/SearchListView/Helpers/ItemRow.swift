@@ -18,8 +18,10 @@ struct ItemRow: View {
       Spacer()
       
       Image(.chevron)
+        .renderingMode(.template)
         .resizable()
         .frame(width: 24, height: 24)
+        .foregroundStyle(.blackYP)
     }
     .padding(.horizontal, 16)
     .padding(.vertical, 19)

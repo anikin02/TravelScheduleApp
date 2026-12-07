@@ -13,15 +13,16 @@ struct ContentView: View {
   
   init() {
     let appearance = UITabBarAppearance()
-     appearance.configureWithDefaultBackground()
-     appearance.stackedLayoutAppearance.normal.iconColor = UIColor(Color.grayYP)
-     appearance.stackedLayoutAppearance.selected.iconColor = UIColor(Color.blackYP)
-     UITabBar.appearance().standardAppearance = appearance
-     UITabBar.appearance().scrollEdgeAppearance = appearance
+    appearance.configureWithDefaultBackground()
+    appearance.backgroundColor = UIColor(Color.whiteYP) 
+    appearance.stackedLayoutAppearance.normal.iconColor = UIColor(Color.grayYP)
+    appearance.stackedLayoutAppearance.selected.iconColor = UIColor(Color.blackYP)
+    UITabBar.appearance().standardAppearance = appearance
+    UITabBar.appearance().scrollEdgeAppearance = appearance
   }
   
   var body: some View {
-    //SplashView()
+    //SplashView() - будет актуально, когда появится работа с сетью, пока все работает на mock данных
     TabView(selection: $selectedTab) {
       MainView()
         .tabItem {
@@ -120,8 +121,7 @@ struct ContentView: View {
         print("Fetching schedule between stations...")
         let schedule = try await service.getSchedule(
           from: "c2",
-          to: "c213",
-          date: "2026-12-01"
+          to: "c213"
         )
         
         print("Successfully fetched schedule: \(schedule)")
@@ -235,7 +235,7 @@ struct ContentView: View {
         
         print("Fetching carrier info...")
         let carrier = try await service.getCarrierInfo(
-          code: "26",
+          code: "112",
           system: "yandex"
         )
         

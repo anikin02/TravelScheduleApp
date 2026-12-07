@@ -30,7 +30,7 @@ final class AllStationsService: AllStationsServiceProtocol {
     
     let responseBody = try response.ok.body.html
     
-    var fullData = try await Data(collecting: responseBody, upTo: limit)
+    let fullData = try await Data(collecting: responseBody, upTo: limit)
     
     let allStations = try JSONDecoder().decode(AllStations.self, from: fullData)
     

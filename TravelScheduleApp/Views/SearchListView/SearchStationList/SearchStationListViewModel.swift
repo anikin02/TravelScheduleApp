@@ -34,7 +34,7 @@ final class SearchStationListViewModel: ObservableObject {
   }
   
   func makeTitleString(from title: String) -> String {
-    guard let match = title.firstMatch(of: /\((.+?)\)/) else { return "" }
+    guard let match = title.firstMatch(of: /\((.+?)\)/) else { return title }
     return String(match.1)
   }
 }

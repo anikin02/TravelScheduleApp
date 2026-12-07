@@ -11,6 +11,7 @@ final class MainViewModel: ObservableObject {
   @Published private(set) var stationFromSelected: StationModel?
   @Published private(set) var stationToSelected: StationModel?
   @Published var searchOption: SeatchCityOption?
+  @Published var isSearchRoutes: Bool = false
   
   var fromText: String { stationFromSelected?.title ?? "" }
   var toText: String { stationToSelected?.title ?? "" }
@@ -25,6 +26,14 @@ final class MainViewModel: ObservableObject {
   
   func openSearch(_ option: SeatchCityOption) {
     searchOption = option
+  }
+  
+  func didTappedButtonSearch() {
+    isSearchRoutes = true
+  }
+  
+  func closeSearchRoutesView() {
+    isSearchRoutes = false
   }
   
   private func selectFrom(_ station: StationModel) {

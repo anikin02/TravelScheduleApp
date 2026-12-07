@@ -8,28 +8,42 @@
 import Foundation
 
 enum MockData {
-  static let rzdLogo = ""            // TODO: ссылка на логотип РЖД
-  static let fgkLogo = ""            // TODO: ссылка на логотип ФГК
-  static let uralLogisticsLogo = ""  // TODO: ссылка на логотип Урал логистики
+
+  static let rzdLogo = "https://yastat.net/s3/rasp/media/data/company/logo/logo.gif"
+  static let dossLogo = "https://yastat.net/s3/rasp/media/data/company/logo/doss.jpg"
+  static let fgkLogo = "https://yastat.net/s3/rasp/media/data/company/logo/doss.jpg"
+  static let uralLogisticsLogo = "https://yastat.net/s3/rasp/media/data/company/logo/doss.jpg"
 
   static let email = "i.lozgkina@yandex.ru"
   static let phone = "+7 (904) 329-27-71"
 
   static func date(_ day: Int, _ month: Int = 1, _ hour: Int, _ minute: Int) -> Date {
     var calendar = Calendar(identifier: .gregorian)
-    calendar.timeZone = TimeZone(identifier: "Europe/Moscow")!
+    calendar.timeZone = TimeZone(identifier: "Europe/Moscow") ?? .current
     return calendar.date(from: DateComponents(
       year: 2027, month: month, day: day, hour: hour, minute: minute
     ))!
   }
 
+  static func iso(_ string: String) -> Date {
+    ISO8601DateFormatter().date(from: string) ?? Date()
+  }
+
   static let rzd = Components.Schemas.Carrier(
-    code: 1,
+    code: 112,
     title: "РЖД",
     phone: phone,
     logo: rzdLogo,
     email: email,
     codes: .init(icao: "RZD", sirena: "РЖД", iata: "RZ")
+  )
+
+  static let doss = Components.Schemas.Carrier(
+    code: 4240,
+    title: "РЖД/ДОСС",
+    phone: phone,
+    logo: dossLogo,
+    email: email
   )
 
   static let fgk = Components.Schemas.Carrier(
@@ -51,10 +65,18 @@ enum MockData {
   )
 
   static let rzdFull = Components.Schemas.Carrier(
-    code: 1,
+    code: 112,
     title: "ОАО «РЖД»",
     phone: phone,
     logo: rzdLogo,
+    email: email
+  )
+
+  static let dossFull = Components.Schemas.Carrier(
+    code: 4240,
+    title: "РЖД/ДОСС",
+    phone: phone,
+    logo: dossLogo,
     email: email
   )
 
@@ -79,7 +101,7 @@ enum MockData {
     title: "Москва (Ярославский вокзал)",
     short_title: "Ярославский вокзал",
     popular_title: "Ярославский вокзал",
-    code: "s2006004",
+    code: "s2000002",
     lat: 55.7766,
     lng: 37.6554,
     station_type: "train_station",
@@ -88,10 +110,10 @@ enum MockData {
     distance: 0.5,
     majority: 1,
     direction: "Ярославское",
-    codes: .init(yandex_code: "s2006004", esr_code: "195506"),
+    codes: .init(yandex_code: "s2000002", esr_code: "195506"),
     type_choices: .init(
-      desktop_url: "https://rasp.yandex.ru/station/s2006004",
-      touch_url: "https://t.rasp.yandex.ru/station/s2006004"
+      desktop_url: "https://rasp.yandex.ru/station/s2000002",
+      touch_url: "https://t.rasp.yandex.ru/station/s2000002"
     )
   )
 
@@ -137,6 +159,38 @@ enum MockData {
     )
   )
 
+  static let vladivostokStation = Components.Schemas.Station(
+    _type: "station",
+    title: "Владивосток",
+    code: "s9608404",
+    station_type: "station",
+    station_type_name: "станция",
+    transport_type: "train",
+    codes: .init(yandex_code: "s9608404")
+  )
+
+  static func city(_ code: String, _ title: String) -> Components.Schemas.Station {
+    .init(_type: "settlement", title: title, short_title: title, popular_title: title, code: code)
+  }
+
+  static func trainStation(_ code: String, _ title: String) -> Components.Schemas.Station {
+    .init(
+      _type: "station",
+      title: title,
+      code: code,
+      station_type: "train_station",
+      station_type_name: "вокзал",
+      transport_type: "train",
+      codes: .init(yandex_code: code)
+    )
+  }
+
+  static let moscowCity = city("c213", "Москва")
+  static let spbCity = city("c2", "Санкт-Петербург")
+  static let kostromaCity = city("c7", "Кострома")
+  static let kovrovCity = city("c10664", "Ковров")
+  static let vladivostokCity = city("c75", "Владивосток")
+
   static func thread(
     uid: String,
     title: String,
@@ -160,6 +214,10 @@ enum MockData {
     uid: "mock_thread_rzd", title: "Москва — Санкт-Петербург",
     number: "001А", carrier: rzd, startTime: "22:30"
   )
+  static let rzdKostromaThread = thread(
+    uid: "mock_thread_rzd_kostroma", title: "Кострома — Санкт-Петербург",
+    number: "005А", carrier: rzd, startTime: "04:25"
+  )
   static let fgkThread = thread(
     uid: "mock_thread_fgk", title: "Москва — Санкт-Петербург",
     number: "002Б", carrier: fgk, startTime: "01:15"
@@ -167,6 +225,64 @@ enum MockData {
   static let uralThread = thread(
     uid: "mock_thread_ural", title: "Москва — Санкт-Петербург",
     number: "003В", carrier: uralLogistics, startTime: "12:30"
+  )
+
+  static let vdkMoscow001Thread = thread(
+    uid: "001YE_9_2", title: "Владивосток — Москва",
+    number: "001Э", carrier: rzd, startTime: "22:25"
+  )
+  static let vdkMoscow009Thread = thread(
+    uid: "009N_12_2", title: "Владивосток — Москва",
+    number: "009Н", carrier: rzd, startTime: "13:45"
+  )
+  static let moscowSpb768Thread = thread(
+    uid: "768A_0_2", title: "Москва — Санкт-Петербург",
+    number: "768А", carrier: doss, startTime: "13:30"
+  )
+  static let samaraSpb063Thread = thread(
+    uid: "063J_3_2", title: "Самара — Санкт-Петербург",
+    number: "063Й", carrier: rzd, startTime: "12:19"
+  )
+  
+  static func ride(
+    thread: Components.Schemas.Thread,
+    from: Components.Schemas.Station,
+    to: Components.Schemas.Station,
+    departure: Date,
+    arrival: Date,
+    duration: Int? = nil
+  ) -> Components.Schemas.SegmentDetail {
+    .init(
+      from: from,
+      to: to,
+      departure: departure,
+      arrival: arrival,
+      duration: duration ?? Int(arrival.timeIntervalSince(departure)),
+      thread: thread
+    )
+  }
+
+  static func transferStop(
+    point: Components.Schemas.Station,
+    from: Components.Schemas.Station,
+    to: Components.Schemas.Station,
+    duration: Int
+  ) -> Components.Schemas.SegmentDetail {
+    .init(
+      is_transfer: true,
+      transfer_point: point,
+      transfer_from: from,
+      transfer_to: to,
+      duration: duration
+    )
+  }
+
+  static let ticketsInfo = Components.Schemas.TicketsInfo(
+    et_marker: true,
+    places: [
+      .init(name: "Плацкарт", price: .init(currency: "RUB", whole: 1990, cents: 0)),
+      .init(name: "Купе", price: .init(currency: "RUB", whole: 3490, cents: 0))
+    ]
   )
 
   static func segment(
@@ -181,30 +297,108 @@ enum MockData {
       departure: departure,
       arrival: arrival,
       thread: thread,
-      tickets_info: .init(
-        et_marker: true,
-        places: [
-          .init(name: "Плацкарт", price: .init(currency: "RUB", whole: 1990, cents: 0)),
-          .init(name: "Купе", price: .init(currency: "RUB", whole: 3490, cents: 0))
-        ]
-      ),
-      duration: hours * 3600
+      tickets_info: ticketsInfo,
+      duration: hours * 3600,
+      has_transfers: false
+    )
+  }
+
+  static func segmentViaKostroma(
+    departure: Date,
+    arrival: Date,
+    hours: Int
+  ) -> Components.Schemas.Segment {
+    let toKostroma: TimeInterval = 20_400   // 5 ч 40 мин
+    let transfer: TimeInterval = 900        // пересадка 15 мин
+    let kostromaArrival = departure.addingTimeInterval(toKostroma)
+    let kostromaDeparture = kostromaArrival.addingTimeInterval(transfer)
+
+    return .init(
+      departure: departure,
+      arrival: arrival,
+      tickets_info: ticketsInfo,
+      duration: hours * 3600,
+      has_transfers: true,
+      transport_types: ["train", "train"],
+      departure_from: moscowStation,
+      arrival_to: spbStation,
+      transfers: [kostromaCity],
+      details: [
+        ride(thread: rzdThread, from: moscowCity, to: kostromaCity,
+             departure: departure, arrival: kostromaArrival),
+        transferStop(point: kostromaCity, from: kostromaStation, to: kostromaStation,
+                     duration: Int(transfer)),
+        ride(thread: rzdKostromaThread, from: kostromaCity, to: spbCity,
+             departure: kostromaDeparture, arrival: arrival)
+      ]
     )
   }
 
   static let segments: [Components.Schemas.Segment] = [
-    segment(thread: rzdThread,
-            departure: date(14, 1, 22, 30), arrival: date(15, 1, 8, 15), hours: 20),
+    segmentViaKostroma(departure: date(14, 1, 22, 30), arrival: date(15, 1, 8, 15), hours: 20),
     segment(thread: fgkThread,
             departure: date(15, 1, 1, 15), arrival: date(15, 1, 9, 0), hours: 9),
     segment(thread: uralThread,
             departure: date(16, 1, 12, 30), arrival: date(16, 1, 21, 0), hours: 9),
-    segment(thread: rzdThread,
-            departure: date(17, 1, 22, 30), arrival: date(18, 1, 8, 15), hours: 20),
+    segmentViaKostroma(departure: date(17, 1, 22, 30), arrival: date(18, 1, 8, 15), hours: 20),
     segment(thread: fgkThread,
             departure: date(18, 1, 1, 15), arrival: date(18, 1, 9, 0), hours: 9),
     segment(thread: uralThread,
+            departure: date(19, 1, 12, 30), arrival: date(19, 1, 21, 0), hours: 9),
+    segment(thread: moscowSpb768Thread,
             departure: date(19, 1, 12, 30), arrival: date(19, 1, 21, 0), hours: 9)
+  ]
+
+  static let vladivostokCodes: Set<String> = ["c75", "s9608404"]
+  static let spbCodes: Set<String> = ["c2", "s9602494"]
+
+  static let vladivostokViaKovrov = Components.Schemas.Segment(
+    departure: iso("2026-12-05T13:45:00+10:00"),
+    arrival: iso("2026-12-11T21:55:00+03:00"),
+    has_transfers: true,
+    transport_types: ["train", "train"],
+    departure_from: vladivostokStation,
+    arrival_to: spbStation,
+    transfers: [kovrovCity],
+    details: [
+      ride(thread: vdkMoscow009Thread, from: vladivostokCity, to: kovrovCity,
+           departure: iso("2026-12-05T13:45:00+10:00"),
+           arrival: iso("2026-12-11T11:43:00+03:00"), duration: 536_280),
+      transferStop(point: kovrovCity,
+                   from: trainStation("s9612156", "Ковров-1"),
+                   to: trainStation("s9612156", "Ковров-1"),
+                   duration: 2_160),
+      ride(thread: samaraSpb063Thread, from: kovrovCity, to: spbCity,
+           departure: iso("2026-12-11T12:19:00+03:00"),
+           arrival: iso("2026-12-11T21:55:00+03:00"), duration: 34_560)
+    ]
+  )
+
+  static let vladivostokViaMoscow = Components.Schemas.Segment(
+    departure: iso("2026-12-05T22:25:00+10:00"),
+    arrival: iso("2026-12-12T17:30:00+03:00"),
+    has_transfers: true,
+    transport_types: ["train", "train"],
+    departure_from: vladivostokStation,
+    arrival_to: spbStation,
+    transfers: [moscowCity],
+    details: [
+      ride(thread: vdkMoscow001Thread, from: vladivostokCity, to: moscowCity,
+           departure: iso("2026-12-05T22:25:00+10:00"),
+           arrival: iso("2026-12-12T11:10:00+03:00"), duration: 589_500),
+      transferStop(point: moscowCity,
+                   from: trainStation("s2000002", "Москва (Ярославский вокзал)"),
+                   to: trainStation("s2006004", "Москва (Ленинградский вокзал)"),
+                   duration: 8_400),
+      ride(thread: moscowSpb768Thread, from: moscowCity, to: spbCity,
+           departure: iso("2026-12-12T13:30:00+03:00"),
+           arrival: iso("2026-12-12T17:30:00+03:00"), duration: 14_400)
+    ]
+  )
+
+  static let vladivostokSegments: [Components.Schemas.Segment] = [
+    vladivostokViaKovrov,
+    vladivostokViaMoscow
   ]
 }
 
@@ -238,6 +432,16 @@ final class MockAllStationsService: AllStationsServiceProtocol {
             ]
           ),
           .init(
+            title: "Приморский край",
+            settlements: [
+              .init(
+                title: "Владивосток",
+                codes: .init(yandex_code: "c75"),
+                stations: [MockData.vladivostokStation]
+              )
+            ]
+          ),
+          .init(
             title: "Костромская область",
             codes: .init(yandex_code: "r7"),
             settlements: [
@@ -259,6 +463,7 @@ final class MockCarrierInfoService: CarrierInfoServiceProtocol {
     let carrier: Components.Schemas.Carrier = switch code {
     case "2": MockData.fgkFull
     case "3": MockData.uralLogisticsFull
+    case "4240": MockData.dossFull
     default: MockData.rzdFull
     }
     return CarrierInfo(carrier: carrier)
@@ -268,14 +473,14 @@ final class MockCarrierInfoService: CarrierInfoServiceProtocol {
 final class MockCopyrightService: CopyrightServiceProtocol {
   func getCopyright(format: String?) async throws -> Copyright {
     Copyright(copyright: .init(
-      logo_vm: "", // TODO: ссылка на баннер (вертикальный монохромный)
+      logo_vm: "",
       url: "http://rasp.yandex.ru/",
-      logo_vd: "", // TODO: ссылка на баннер (вертикальный чёрно-белый)
-      logo_hy: "", // TODO: ссылка на баннер (горизонтальный цветной)
-      logo_hd: "", // TODO: ссылка на баннер (горизонтальный чёрно-белый)
-      logo_vy: "", // TODO: ссылка на баннер (вертикальный цветной)
+      logo_vd: #"<iframe frameborder="0" style="overflow: hidden; border: 0; width: 240px; height: 130px;" src="//yandex.st/rasp/media/apicc/copyright_vert_dark.html"></iframe>"#,
+      logo_hy: #"<iframe frameborder="0" style="overflow: hidden; border: 0; width: 740px; height: 51px;" src="//yandex.st/rasp/media/apicc/copyright_horiz_yellow.html"></iframe>"#,
+      logo_hd: "",
+      logo_vy: "",
       text: "Данные предоставлены сервисом Яндекс Расписания",
-      logo_hm: "" // TODO: ссылка на баннер (горизонтальный монохромный)
+      logo_hm: #"<iframe frameborder="0" style="overflow: hidden; border: 0; width: 740px; height: 51px;" src="//yandex.st/rasp/media/apicc/copyright_horiz_mono.html"></iframe>"#
     ))
   }
 }
@@ -357,9 +562,13 @@ final class MockScheduleBetweenStationsService: ScheduleBetweenStationsServicePr
     transportTypes: String?,
     transfers: Bool?
   ) async throws -> ScheduleBetweenStations {
-    ScheduleBetweenStations(
-      pagination: .init(total: MockData.segments.count, limit: 100, offset: 0),
-      segments: MockData.segments,
+    let isVladivostokToSpb = MockData.vladivostokCodes.contains(from)
+      && MockData.spbCodes.contains(to)
+    let segments = isVladivostokToSpb ? MockData.vladivostokSegments : MockData.segments
+
+    return ScheduleBetweenStations(
+      pagination: .init(total: segments.count, limit: 100, offset: 0),
+      segments: segments,
       interval_segments: []
     )
   }

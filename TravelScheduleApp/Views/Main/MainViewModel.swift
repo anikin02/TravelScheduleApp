@@ -12,6 +12,7 @@ final class MainViewModel: ObservableObject {
   @Published private(set) var stationToSelected: StationModel?
   @Published var searchOption: SeatchCityOption?
   @Published var isSearchRoutes: Bool = false
+  @Published var error: ErrorState? = nil // В дальнейшем будет зависить от работы с сетью, а пока нужно вручную указать тип ошибки
   
   var fromText: String { stationFromSelected?.title ?? "" }
   var toText: String { stationToSelected?.title ?? "" }

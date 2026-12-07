@@ -11,6 +11,8 @@ import Foundation
 final class SearchCityListViewModel: ObservableObject {
   @Published private var cities: [CityModel] = []
   @Published var searchText: String = ""
+  @Published var error: ErrorState? = nil // В дальнейшем будет зависить от работы с сетью, а пока нужно вручную указать тип ошибки
+  
   let option: SeatchCityOption
   var cityTitles: [String] {
     let titles = cities.map(\.title)

@@ -17,29 +17,35 @@ struct SearchStationListView: View {
   }
   
   var body: some View {
-    List {
-      ForEach(viewModel.stationTitles, id: \.self) { title in
-        Button {
-          viewModel.didTapRow(stationTitle: title)
-        } label: {
-          ItemRow(title: viewModel.makeTitleString(from: title))
+    if let error = viewModel.error {
+      error.view
+    } else {
+      List {
+        ForEach(viewModel.stationTitles, id: \.self) { title in
+          Button {
+            viewModel.didTapRow(stationTitle: title)
+          } label: {
+            ItemRow(title: viewModel.makeTitleString(from: title))
+          }
+          .listRowInsets(EdgeInsets())
+          .listRowSeparator(.hidden)
+          .listRowBackground(Color.whiteYP)
         }
-        .listRowInsets(EdgeInsets())
-        .listRowSeparator(.hidden)
-        .listRowBackground(Color.whiteYP)
       }
-    }
-    .listStyle(.plain)
-    .navigationTitle("Выбор станиции")
-    .navigationBarTitleDisplayMode(.inline)
-    .background(.whiteYP)
-    .searchable(text: $viewModel.searchText, placement:
-        .navigationBarDrawer(displayMode: .always),prompt: "Введите запрос")
-    .overlay {
-      if viewModel.stationTitles.isEmpty && !viewModel.searchText.isEmpty {
-        Text("Станция не найдена")
-          .font(.system(size: 24, weight: .bold))
-          .foregroundStyle(.blackYP)
+      .listStyle(.plain)
+      .scrollContentBackground(.hidden)
+      .background(.whiteYP)
+      .navigationTitle("Выбор станиции")
+      .navigationBarTitleDisplayMode(.inline)
+      .background(.whiteYP)
+      .searchable(text: $viewModel.searchText, placement:
+          .navigationBarDrawer(displayMode: .always),prompt: "Введите запрос")
+      .overlay {
+        if viewModel.stationTitles.isEmpty && !viewModel.searchText.isEmpty {
+          Text("Станция не найдена")
+            .font(.system(size: 24, weight: .bold))
+            .foregroundStyle(.blackYP)
+        }
       }
     }
   }

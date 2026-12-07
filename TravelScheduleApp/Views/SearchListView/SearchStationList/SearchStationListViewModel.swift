@@ -10,6 +10,8 @@ import Foundation
 
 final class SearchStationListViewModel: ObservableObject {
   @Published var searchText: String = ""
+  @Published var error: ErrorState? = nil // В дальнейшем будет зависить от работы с сетью, а пока нужно вручную указать тип ошибки
+  
   var stationTitles: [String] {
     let titles = stations.map(\.title)
     guard !searchText.isEmpty else { return titles }

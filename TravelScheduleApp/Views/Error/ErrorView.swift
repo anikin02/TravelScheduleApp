@@ -30,7 +30,10 @@ struct ErrorView: View {
       Image(errorImage)
       Text(errorTitle)
         .font(.system(size: 24, weight: .bold))
+        .foregroundStyle(.blackYP)
     }
+    .frame(maxWidth: .infinity, maxHeight: .infinity)
+    .background(.whiteYP)
   }
 }
 

@@ -9,25 +9,34 @@ import SwiftUI
 import OpenAPIURLSession
 
 struct ContentView: View {
+  @State var selectedTab: Int = 0
+  
+  init() {
+    let appearance = UITabBarAppearance()
+    appearance.configureWithDefaultBackground()
+    appearance.backgroundColor = UIColor(Color.whiteYP) 
+    appearance.stackedLayoutAppearance.normal.iconColor = UIColor(Color.grayYP)
+    appearance.stackedLayoutAppearance.selected.iconColor = UIColor(Color.blackYP)
+    UITabBar.appearance().standardAppearance = appearance
+    UITabBar.appearance().scrollEdgeAppearance = appearance
+  }
+  
   var body: some View {
-    VStack {
-      Image(systemName: "globe")
-        .imageScale(.large)
-        .foregroundStyle(.tint)
-      Text("Hello, world!")
-    }
-    .padding()
-    .onAppear {
-//      Данные методы закрыты в комментария, чтобы не тратить ограничения на запросы
-//      при постоянном обновлении Preview
-//      testFetchStations()
-//      testFetchCopyright()
-//      testFetchAllStations()
-//      testFetchScheduleBetweenStations()
-//      testFetchStationSchedule()
-//      testFetchRouteStations()
-//      testFetchNearestCity()
-//      testFetchCarrierInfo()
+    //SplashView() - будет актуально, когда появится работа с сетью, пока все работает на mock данных
+    TabView(selection: $selectedTab) {
+      MainView()
+        .tabItem {
+          Image(.mainTab)
+            .renderingMode(.template)
+        }
+        .tag(0)
+      
+      SettingView()
+        .tabItem {
+          Image(.settingTab)
+            .renderingMode(.template)
+        }
+        .tag(1)
     }
   }
   
@@ -112,8 +121,7 @@ struct ContentView: View {
         print("Fetching schedule between stations...")
         let schedule = try await service.getSchedule(
           from: "c2",
-          to: "c213",
-          date: "2026-12-01"
+          to: "c213"
         )
         
         print("Successfully fetched schedule: \(schedule)")
@@ -155,7 +163,6 @@ struct ContentView: View {
           transport: URLSessionTransport()
         )
         
-        // uid рейса берём из реального ответа поиска
         let scheduleService = ScheduleBetweenStationsService(
           client: client,
           apikey: APIKeyStorage.apiKey
@@ -172,7 +179,7 @@ struct ContentView: View {
         
         let service = RouteStationsService(
           client: client,
-          apikey: "729449cb-170a-4d7d-884d-4d8181f68555"
+          apikey: APIKeyStorage.apiKey
         )
         
         print("Fetching route stations for \(uid)...")
@@ -228,7 +235,7 @@ struct ContentView: View {
         
         print("Fetching carrier info...")
         let carrier = try await service.getCarrierInfo(
-          code: "26",
+          code: "112",
           system: "yandex"
         )
         

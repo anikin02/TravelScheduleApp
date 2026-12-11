@@ -50,7 +50,7 @@ enum TransfersOption: String, CaseIterable, Identifiable {
 
 struct RoutesFilter: Equatable {
   var departureTimes: Set<DepartureTime> = []
-  var transfers: TransfersOption? = nil
+  var transfers: TransfersOption?
   
   var isActive: Bool { !departureTimes.isEmpty || transfers != nil }
 }

@@ -73,7 +73,7 @@ final class SearchRouteListViewModel: ObservableObject {
         title: carrier.title ?? "",
         email: carrier.email ?? "",
         phoneNumber: carrier.phone ?? "",
-        logo: logoURL
+        logoURL: logoURL
       )
     }
     
@@ -86,7 +86,7 @@ final class SearchRouteListViewModel: ObservableObject {
       allRoutes[index].carrier = model
       
       if allRoutes[index].carrierLogoURL == nil {
-        allRoutes[index].carrierLogoURL = model.logo
+        allRoutes[index].carrierLogoURL = model.logoURL
       }
     }
   }

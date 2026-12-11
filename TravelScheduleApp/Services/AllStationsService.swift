@@ -19,6 +19,7 @@ final class AllStationsService: AllStationsServiceProtocol {
   private let client: Client
   private let apikey: String
   private let limit = 50 * 1024 * 1024
+  private let jsonDecoder = JSONDecoder()
   
   init(client: Client, apikey: String) {
     self.client = client
@@ -32,7 +33,7 @@ final class AllStationsService: AllStationsServiceProtocol {
     
     let fullData = try await Data(collecting: responseBody, upTo: limit)
     
-    let allStations = try JSONDecoder().decode(AllStations.self, from: fullData)
+    let allStations = try jsonDecoder.decode(AllStations.self, from: fullData)
     
     return allStations
   }

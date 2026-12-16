@@ -21,7 +21,7 @@ struct MainView: View {
               ForEach(viewModel.stories) { story in
                 StoryCardView(model: story)
                   .overlay {
-                    RoundedRectangle(cornerRadius: 10)
+                    RoundedRectangle(cornerRadius: 16)
                       .strokeBorder(.blueYP, lineWidth: 4)
                       .allowsHitTesting(false)
                       .opacity(viewModel.isWatchedStory(story) ? 0 : 1)

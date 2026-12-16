@@ -9,7 +9,7 @@ import SwiftUI
 import Combine
 
 private struct Config {
-  let timerTickInternal: TimeInterval
+  let timerTickInterval: TimeInterval
   let progressPerTick: CGFloat
   
   init(
@@ -17,7 +17,7 @@ private struct Config {
     secondsPerStory: TimeInterval = 5,
     timerTickInternal: TimeInterval = 0.05
   ) {
-    self.timerTickInternal = timerTickInternal
+    self.timerTickInterval = timerTickInternal
     self.progressPerTick = 1.0 / CGFloat(storiesCount) / secondsPerStory * timerTickInternal
   }
 }
@@ -53,7 +53,8 @@ struct StoryView: View {
       
       ProgressBar(numberOfSections: stories.count, progress: progress)
         .padding(.top, 35)
-
+        .padding(.horizontal, 12)
+      
       navigationArea
       
       closeButton
@@ -91,15 +92,16 @@ struct StoryView: View {
           let horizontal = value.translation.width
           let vertical = value.translation.height
           
-          guard abs(horizontal) > abs(vertical) else {
-            return
+          if abs(horizontal) > abs(vertical) {
+            if horizontal < -30 {
+              nextStory()
+            } else if horizontal > 30 {
+              previousStory()
+            }
+          } else if vertical > 80 {
+            dismiss()
           }
           
-          if horizontal < -30 {
-            nextStory()
-          } else if horizontal > 30 {
-            previousStory()
-          }
         }
     )
   }
@@ -132,7 +134,6 @@ struct StoryView: View {
   
   private func nextStory() {
     if currentStoryIndex < stories.count - 1 {
-      delegate?.watchStory(storyIndex: currentStoryIndex)
       currentStoryIndex += 1
       resetTimer()
     } else {
@@ -150,7 +151,7 @@ struct StoryView: View {
   }
   
   private static func createTimer(configuration: Config) -> Timer.TimerPublisher {
-    Timer.publish(every: configuration.timerTickInternal, on: .main, in: .common)
+    Timer.publish(every: configuration.timerTickInterval, on: .main, in: .common)
   }
   
   private func resetTimer() {

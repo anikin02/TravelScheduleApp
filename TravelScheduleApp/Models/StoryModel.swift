@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct StoryModel: Identifiable, Hashable {
-  let id: UUID = UUID()
+  let id: Int
   let title: String
   let bodyText: String
   let image: ImageResource

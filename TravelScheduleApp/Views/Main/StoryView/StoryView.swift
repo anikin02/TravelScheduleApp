@@ -53,13 +53,14 @@ struct StoryView: View {
       
       ProgressBar(numberOfSections: stories.count, progress: progress)
         .padding(.top, 35)
+
+      navigationArea
       
       closeButton
         .padding(.top, 57)
         .padding(.horizontal, 12)
-
-      navigationArea
     }
+    .animation(.easeInOut(duration: 0.2), value: currentStoryIndex)
     .onAppear {
       resetTimer()
     }

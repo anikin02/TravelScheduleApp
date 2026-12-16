@@ -22,6 +22,7 @@ struct SettingView: View {
         }
         
         Button {
+          viewModel.errorState = nil
           viewModel.showUserAgreement = true
         } label: {
           HStack {

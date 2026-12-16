@@ -14,6 +14,7 @@ final class SettingViewModel: ObservableObject {
     }
   }
   @Published var showUserAgreement: Bool = false
+  @Published var errorState: ErrorState?
   
   private let appearanceService: AppearanceService = AppearanceService.shared
   

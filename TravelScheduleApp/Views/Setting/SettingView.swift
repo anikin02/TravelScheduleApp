@@ -21,35 +21,45 @@ struct SettingView: View {
             .tint(.blueYP)
         }
         
-        HStack {
-          Text("Пользовательское соглашение")
-            .padding(.vertical, 19)
-          Spacer()
-          Button {
-            viewModel.showUserAgreement = true
-          } label: {
+        Button {
+          viewModel.showUserAgreement = true
+        } label: {
+          HStack {
+            Text("Пользовательское соглашение")
+              .padding(.vertical, 19)
+            Spacer()
             Image(.chevron)
               .renderingMode(.template)
               .resizable()
               .frame(width: 24, height: 24)
           }
-          .fullScreenCover(isPresented: $viewModel.showUserAgreement) {
-            NavigationStack {
-              if let url = URL(string: "https://yandex.ru/legal/practicum_offer/ru/") {
-                UserAgreementWebView(url: url)
-                  .navigationTitle("Пользовательское соглашение")
-                  .navigationBarTitleDisplayMode(.inline)
-                  .toolbar {
-                    ToolbarItem(placement: .topBarLeading) {
-                      Button {
-                        viewModel.showUserAgreement = false
-                      } label: {
-                        Image(systemName: "chevron.left")
-                          .fontWeight(.semibold)
-                          .foregroundStyle(Color.blackYP)
-                      }
-                    }
-                  }
+        }
+        .fullScreenCover(isPresented: $viewModel.showUserAgreement) {
+          NavigationStack {
+            Group {
+              if let errorState = viewModel.errorState {
+                errorState.view
+              } else if let url = URL(
+                string: "https://yandex.ru/legal/practicum_offer/ru/"
+              ) {
+                UserAgreementWebView(url: url) { error in
+                  viewModel.errorState = error
+                }
+              } else {
+                ErrorState.serverError.view
+              }
+            }
+            .navigationTitle("Пользовательское соглашение")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+              ToolbarItem(placement: .topBarLeading) {
+                Button {
+                  viewModel.showUserAgreement = false
+                } label: {
+                  Image(systemName: "chevron.left")
+                    .fontWeight(.semibold)
+                    .foregroundStyle(Color.blackYP)
+                }
               }
             }
           }

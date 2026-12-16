@@ -16,6 +16,34 @@ struct MainView: View {
         error.view
       } else {
         VStack(spacing: 16) {
+          ScrollView(.horizontal, showsIndicators: false) {
+            LazyHStack(spacing: 12) {
+              ForEach(viewModel.stories) { story in
+                StoryCardView(model: story)
+                  .overlay {
+                    RoundedRectangle(cornerRadius: 10)
+                      .strokeBorder(.blueYP, lineWidth: 4)
+                      .allowsHitTesting(false)
+                      .opacity(viewModel.isWatchedStory(story) ? 0 : 1)
+                  }
+                  .opacity(viewModel.isWatchedStory(story) ? 0.5 : 1)
+                  .onTapGesture {
+                    viewModel.currentStory = story
+                    viewModel.isStoryPresented = true
+                  }
+              }
+            }
+            .padding(.horizontal, 16)
+          }
+          .fixedSize(horizontal: false, vertical: true)
+          .fullScreenCover(isPresented: $viewModel.isStoryPresented) {
+            StoryView(
+              currentStoryIndex: viewModel.currentStoryIndex(),
+              stories: viewModel.stories,
+              delegate: viewModel
+            )
+          }
+          
           HStack {
             VStack(alignment: .leading) {
               CitySelectedButton(text: viewModel.fromText, placeholder: "Откуда") {

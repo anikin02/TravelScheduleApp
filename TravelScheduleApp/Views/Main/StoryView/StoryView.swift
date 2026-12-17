@@ -18,7 +18,19 @@ private struct Config {
     timerTickInternal: TimeInterval = 0.05
   ) {
     self.timerTickInterval = timerTickInternal
-    self.progressPerTick = 1.0 / CGFloat(storiesCount) / secondsPerStory * timerTickInternal
+    self.progressPerTick = Config.makeProgressPerTick(
+      storiesCount: storiesCount,
+      secondsPerStory: secondsPerStory,
+      timerTickInternal: timerTickInternal)
+  }
+  
+  private static func makeProgressPerTick(
+    storiesCount: Int,
+    secondsPerStory: TimeInterval,
+    timerTickInternal: TimeInterval) -> Double {
+    guard Double(storiesCount) * secondsPerStory * timerTickInternal != 0 else { return 0 }
+    
+    return 1.0 / CGFloat(storiesCount) / secondsPerStory * timerTickInternal
   }
 }
 
@@ -39,7 +51,9 @@ struct StoryView: View {
   }
   private let delegate: StoryDelegate?
   
-  init(currentStoryIndex: Int, stories: [StoryModel], delegate: StoryDelegate? = nil) {
+  init(currentStoryIndex: Int,
+       stories: [StoryModel],
+       delegate: StoryDelegate? = nil) {
     self.currentStoryIndex = currentStoryIndex
     self.stories = stories
     self.delegate = delegate

@@ -6,7 +6,6 @@
 //
 
 import SwiftUI
-import Combine
 
 struct StoryPageView: View {
   let model: StoryModel
@@ -18,7 +17,6 @@ struct StoryPageView: View {
         .resizable()
         .scaledToFill()
         .clipShape(.rect(cornerRadius: 40))
-        .padding(.horizontal, 0)
         .padding(.top, 7)
         .padding(.bottom, 17)
       

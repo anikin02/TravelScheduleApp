@@ -6,6 +6,7 @@
 //
 
 import Combine
+import Foundation
 
 final class SettingViewModel: ObservableObject {
   @Published var isDarkTheme: Bool = false {
@@ -15,6 +16,9 @@ final class SettingViewModel: ObservableObject {
   }
   @Published var showUserAgreement: Bool = false
   @Published var errorState: ErrorState?
+  let url = URL(
+    string: "https://yandex.ru/legal/practicum_offer/ru/"
+  )
   
   private let appearanceService: AppearanceService = AppearanceService.shared
   

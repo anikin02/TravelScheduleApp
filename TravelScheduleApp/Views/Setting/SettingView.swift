@@ -40,9 +40,7 @@ struct SettingView: View {
             Group {
               if let errorState = viewModel.errorState {
                 errorState.view
-              } else if let url = URL(
-                string: "https://yandex.ru/legal/practicum_offer/ru/"
-              ) {
+              } else if let url = viewModel.url  {
                 UserAgreementWebView(url: url) { error in
                   viewModel.errorState = error
                 }

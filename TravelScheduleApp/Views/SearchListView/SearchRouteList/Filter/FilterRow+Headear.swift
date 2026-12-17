@@ -23,11 +23,7 @@ struct FilterRow: View {
       Button {
         action()
       } label: {
-        isSelected ?
-        Image(imageSelected)
-          .renderingMode(.template)
-          .foregroundStyle(.blackYP)
-        : Image(imageUnselected)
+        Image(isSelected ? imageSelected : imageUnselected)
           .renderingMode(.template)
           .foregroundStyle(.blackYP)
       }
@@ -36,7 +32,7 @@ struct FilterRow: View {
   }
 }
 
-struct FilterHedear: View {
+struct FilterHeadear: View {
   let title: String
   var body: some View {
     HStack {

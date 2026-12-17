@@ -36,7 +36,7 @@ struct SearchRouteListView: View {
               List {
                 ForEach(viewModel.visibleRoutes, id: \.id) { route in
                   NavigationLink {
-                    CarrierView(logoCarrierUrl: route.carrier?.logo, title: route.carrier?.title ?? "", email: route.carrier?.email ?? "", phoneNumber: route.carrier?.phoneNumber ?? "")
+                    CarrierView(logoCarrierUrl: route.carrier?.logoURL, title: route.carrier?.title ?? "", email: route.carrier?.email ?? "", phoneNumber: route.carrier?.phoneNumber ?? "")
                   } label: {
                     RouteItemView(logoCarrierUrl: route.carrierLogoURL, carrierTitles: route.carrierTitle, timeFrom: route.departureTime, timeTo: route.arrivalTime, duration: route.durationText, transferCityTitle: route.transferText, dateText: route.dateText)
                   }

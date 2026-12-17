@@ -9,7 +9,8 @@ import SwiftUI
 import OpenAPIURLSession
 
 struct ContentView: View {
-  @State var selectedTab: Int = 0
+  @State private var selectedTab: Int = 0
+  @StateObject private var appearance = AppearanceService.shared
   
   init() {
     let appearance = UITabBarAppearance()
@@ -38,6 +39,7 @@ struct ContentView: View {
         }
         .tag(1)
     }
+    .preferredColorScheme(appearance.currentTheme.colorScheme)
   }
   
   func testFetchStations() {

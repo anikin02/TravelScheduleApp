@@ -54,5 +54,8 @@ struct CarrierView: View {
     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
     .padding(.horizontal, 16)
     .background(.whiteYP)
+    .navigationTitle("Информация о перевозчике")
+    .navigationBarTitleDisplayMode(.inline)
   }
+  
 }

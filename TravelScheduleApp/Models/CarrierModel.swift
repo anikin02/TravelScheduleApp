@@ -11,7 +11,7 @@ struct CarrierModel: Equatable  {
   let title: String
   let email: String
   let phoneNumber: String
-  let logo: URL?
+  let logoURL: URL?
 }
 
 struct RouteCellModel: Identifiable, Equatable {

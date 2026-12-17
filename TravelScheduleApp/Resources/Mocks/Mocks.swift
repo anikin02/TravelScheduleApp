@@ -635,3 +635,14 @@ final class MockStationScheduleService: StationScheduleServiceProtocol {
     )
   }
 }
+
+extension StoryModel {
+  static let stories: [StoryModel] = [
+    .init(id: 1, title: "Много слов много слов много слов много слов", bodyText: "Много слов много слов много слов много слов много слов много слов много слов Много слов много слов много слов", image: .story1),
+    .init(id: 2, title: "Одно", bodyText: "Одно слово", image: .story2),
+    .init(id: 3, title: "Обычное название", bodyText: "Что-то описано", image: .story3),
+    .init(id: 4, title: "Толпа людей", bodyText: "Очень большая толпа нейро-людей", image: .story4),
+    .init(id: 5, title: "Поезд", bodyText: "Внутри поезда", image: .story5),
+    .init(id: 6, title: "Пустое описание", bodyText: "", image: .story6),
+  ]
+}

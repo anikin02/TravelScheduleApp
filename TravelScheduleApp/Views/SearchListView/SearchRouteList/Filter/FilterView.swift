@@ -24,7 +24,7 @@ struct FilterView: View {
   var body: some View {
     ZStack(alignment: .bottom) {
       List {
-        FilterHedear(title: "Время отправления")
+        FilterHeadear(title: "Время отправления")
           .listRowSeparator(.hidden)
           .listRowInsets(EdgeInsets())
           .listRowBackground(Color.whiteYP)
@@ -44,7 +44,7 @@ struct FilterView: View {
                     .listRowInsets(EdgeInsets())
         }
         
-        FilterHedear(title: "Показывать варианты с пересадками")
+        FilterHeadear(title: "Показывать варианты с пересадками")
           .listRowSeparator(.hidden)
           .listRowInsets(EdgeInsets())
           .listRowBackground(Color.whiteYP)
